@@ -1,1 +1,241 @@
-# Notas Fase 1
+# Notas de aprendizaje — Fase 1: Dominar Linux (Arch en VirtualBox)
+
+## Por qué este archivo se crea hasta ahora
+
+Estas notas se empiezan a pasar a Markdown (`.md`) usando `nano` en este punto porque apenas acabo de aprender a usar `pacman` (el gestor de paquetes de Arch) y a trabajar con archivos de texto en la terminal. Antes no tenía sentido exigir un historial en GitHub si todavía no conocía las herramientas básicas del sistema.
+
+El objetivo de llevar `notas.md` por cada fase y un `README.md` al cerrarla es construir un historial real de aprendizaje y documentación en GitHub, ya que en el mercado laboral pesan más los laboratorios y portafolios demostrables que acumular certificaciones desde el inicio.
+
+## Nota rápida sobre los ejemplos
+
+Cuando en estos apuntes aparece `nombre_usuario`, `nombre_carpeta`, `nombre_archivo` o `lugar_pegar`, también aplica a rutas/direcciones completas de archivos o carpetas (por ejemplo, `/home/usuario/carpeta`), pero los dejé escritos así de forma corta para no reescribir cada caso.
+
+## 1. Terminales, TTY y conceptos base
+
+* En Linux, las terminales o consolas que permiten comunicarse con el sistema por medio de órdenes o comandos se conocen como **prompts**.
+
+* `@`significa "en" (por ejemplo, `usuario@host`).
+
+* Las terminales o pantallas de texto donde se trabaja en Linux se llaman **TTY**.
+
+* A las carpetas o lo que en Windows se ve en el explorador de archivos se les llama **directorios dentro de Linux**.
+
+* `home`: directorio donde viven los usuarios.
+
+* `bash`: intérprete de los comandos dentro de las TTY.
+
+* `sudo`: *super user do* (ejecutar un comando con permisos de administrador).
+
+### Cambiar entre TTY
+
+También aprendí a crear e intercambiar TTY dentro de la ejecución del sistema:
+
+* `Alt + F1`: TTY1
+
+* `Alt + F2`: TTY2 (y así sucesivamente con las demás teclas `F`).
+
+## 2. Moverme en el sistema
+
+Directorios principales del sistema:
+
+* `/home`: directorio donde viven todos los usuarios.
+
+* `/etc`: archivos de configuración del sistema.
+
+* `/usr`: donde vive la mayoría de los programas.
+
+* `/tmp`: archivos temporales.
+
+* `/root`: carpeta personal del administrador (`root`).
+
+Comandos para navegar y listar:
+
+* `ls nombre_carpeta`: muestra lo que contiene cada carpeta.
+
+* `cd direccion_carpeta`: mueve/permite entrar a la carpeta indicada.
+
+* `cd` : te lleva de vuelta a la carpeta personal si noes aocmpañado.
+
+* `ls /`: lista las carpetas principales del sistema.
+
+* `ls -R`: lista los directorios que tiene un directorio junto con todo lo que contienen adentro.
+
+* `ls -a`: lista completa de donde estás ubicado, incluyendo archivos ocultos.
+
+## 3. Crear carpetas y archivos
+
+* `mkdir nombre_carpeta`: crea un directorio con el nombre indicado.
+
+* `touch nombre_archivo.formato`: crea un archivo vacío si no existe, con el formato indicado.
+
+* `mkdir -p /ruta/subcarpeta/final`: crea la última carpeta y, si las que la tendrían que contener no existen; las crea automáticamente.
+
+## 4. Copiar y mover
+
+* `cp nombre_archivo lugar_pegar`: copia un archivo o directorio.
+
+* `cp -r nombre_archivo lugar_pegar`: el `-r` es obligatorio para copiar carpetas, porque hay que copiar todo lo que contienen adentro.
+
+* `mv nombre_archivo lugar_pegar`: mueve o renombra archivos o directorios.
+
+* `-i`: opción muy recomendable en estos comandos porque hace que Linux pregunte si estamos seguros antes de sobrescribir o ejecutar.
+
+* Aprendí que el nombre técnico de `-i`, `-r` y demás modificadores es **flag** u **opción**.
+
+## 5. Borrar
+
+* `rm nombre_archivo`: borra archivos y carpetas (para carpetas necesita `-r`).
+
+* `rmdir nombre_directorio`: borra únicamente directorios vacíos.
+
+## 6. Editor `nano` y `pacman`
+
+* `nano`: editor de texto que corre directamente dentro de la TTY y muestra sus atajos/comandos en la parte inferior de la pantalla.
+
+* `pacman`: gestor/instalador de paquetes en Arch Linux.
+
+* `-S`: equivale a instalar un paquete.
+
+## 7. Alias y el archivo `.bashrc`
+
+* **Alias**: es un apodo que sirve para abreviar comandos en la TTY; también se le pueden incluir opciones/flags.
+
+* `source archivo` (en mis apuntes lo anoté como `resource`): recarga ese archivo para que los cambios apliquen efecto sin cerrar sesión.
+
+## 8. Usuarios y permisos
+
+* `ls -l archivo`: muestra los permisos que tienen los diferentes tipos de usuarios sobre los archivos. Si empieza con `-` es un archivo normal y si empieza con `d` es un directorio.
+
+* Permisos básicos:
+
+  * `r`: *read* (leer).
+
+  * `w`: *write* (escribir).
+
+  * `x`: *execute* (ejecutar).
+
+* `chmod`: sirve para cambiar permisos a los diferentes usuarios.
+
+  * Forma simbólica: `chmod quien operador permiso archivo`
+
+  * Quién: `u` = dueño/propietario del archivo (En mis notas originales puse `root`, pero es el dueño, que puede ser tu usuario o `root`), `g` = grupo, `o` = otros, `a` = todos.
+
+  * Operador: `+` (agregar), `-` (quitar), `=` (asignar exacto).
+
+  * Permiso: `r`, `w`, `x`.
+
+  * `chmod` solo funciona si el archivo te pertenece (o usas `sudo`); si es tuyo, te permite limitar qué pueden hacer los demás.
+
+  * Forma numérica: `r = 4`, `w = 2`, `x = 1`. La suma total de los persmisos individuales da los permisos que van a tener los diferentes tipos de usuarios que existen: la primera suma es para el dueño, el segundo para el grupo y el tercero para otros.
+
+* `chown`: cambia el dueño o el grupo de un archivo o carpeta; necesita `sudo`.
+
+## 9. Crear usuarios
+
+* `sudo useradd -m -s /bin/bash nombre_usuario`:
+
+  * `-m`: *make home*, crea su carpeta personal.
+
+  * `-s /bin/bash`: asigna `bash` como su shell.
+
+* `sudo passwd nombre_usuario`: crea o cambia la contraseña de cualquier usuario.
+
+* `cat`: muestra el contenido completo de un archivo.
+
+* `su - nombre_usuario`: cambia al usuario indicado.
+
+* `exit`: cierra la sesión actual y regresa al usuario anterior (o cierra la sesión si no había otro).
+
+* `id nombre_usuario`: muestra los datos (UID, GID y grupos) del usuario.
+
+## 10. Grupos de usuarios en Linux
+
+La idea de un grupo es darle el permiso una sola vez al grupo y luego agregar o quitar usuarios de esa lista para que se les apliquen esos permisos sin repetir el trabajo usuario por usuario.
+
+* `sudo groupadd nombre_grupo`: crea un grupo nuevo.
+
+* `getent group nombre_grupo`: consulta bases de datos del sistema (`getent`), en este caso `group`, y muestra los datos del grupo.
+
+* `sudo usermod -aG nombre_grupo nombre_usuario`: modifica un usuario existente; `-a` (*append*) agrega sin borrar los grupos que ya tenía y `-G` indica la lista de grupos. Aprendí que si no se agrega la a, el usuario se va a salir de todos los grupos al que pertenecía y solo va a conservar su membresía del ultimo grupo al que se le agrego. Por eso es importante poner siempre -a.
+
+## 11. Eliminación de usuarios y grupos
+
+* `sudo gpasswd -d nombre_usuario nombre_grupo`: administra los grupos y con `-d` (*delete*) saca a un usuario de ese grupo.
+
+* `passwd` (`/etc/passwd`): base de datos de los usuarios del sistema.
+
+* `sudo userdel -r nombre_usuario`: elimina al usuario y su carpeta personal.
+
+* `sudo groupdel nombre_grupo`: elimina el grupo.
+
+## 12. Permisos en directorios
+
+* `chmod permisos nombre_carpeta`
+
+* `ls -ld nombre_carpeta`: variante de `ls` específica para ver los permisos de la carpeta en sí y no de lo que tiene adentro.
+
+* Qué significa cada permiso en un directorio:
+
+  * `r`: permite leer qué archivos hay adentro (listar con `ls`).
+
+  * `w`: permite crear, eliminar o renombrar archivos dentro del directorio.
+
+  * `x`: permite entrar a la carpeta y acceder al contenido.
+
+* Los permisos de la carpeta tienen prioridad sobre los permisos de los archivos para acciones como crear, borrar o renombrar dentro de ella.
+
+## 13. Texto y logs
+
+A los registros del sistema se les conoce como **logs**.
+
+* `less`: programa que abre un archivo en un visor; permite avanzar, retroceder y buscar sin modificar el archivo.
+
+* `sudo pacman -Syu less`:
+
+  * `-S`: instala.
+
+  * `-y`: actualiza la lista de paquetes.
+
+  * `-u`: actualiza el sistema.
+
+* `cat -n`: muestra un archivo con las líneas numeradas.
+
+* `less -N`: abre el archivo en `less` mostrando números de línea.
+
+* Regla práctica: **archivos cortos = `cat` | archivos largos = `less`**.
+
+### Teclas dentro de `less`
+
+* `Espacio`: avanza una pantalla.
+
+* `b`: retrocede una pantalla.
+
+* Flechas de movimiento: mueve línea por línea.
+
+* `g`: va al inicio del archivo.
+
+* `G`: va al final del archivo.
+
+* `/palabra_buscar`: busca de arriba hacia abajo.
+
+  * `n`: siguiente coincidencia.
+
+  * `N`: coincidencia anterior.
+
+* `q`: salir de `less`.
+
+## 14. `head`, `tail` y redirección básica con `echo`
+
+* `head`: muestra el principio de un archivo.
+
+  * `head -n numero archivo`: muestra el número de filas indicado desde el principio.
+
+* `tail`: muestra el final de un archivo.
+
+  * `tail -n numero archivo`: muestra el número de filas indicado desde el final.
+
+  * `tail -f archivo`: se queda mostrando en vivo lo último/nuevo que llegue al archivo (se sale con `Ctrl + C`).
+
+* `echo`: repite un mensaje en pantalla sin guardarlo.
+
+* `echo "mensaje" >> ubicacion_archivo`: el operador `>>` guarda el mensaje al final del archivo indicado.
