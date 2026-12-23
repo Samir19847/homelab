@@ -239,3 +239,75 @@ A los registros del sistema se les conoce como **logs**.
 * `echo`: repite un mensaje en pantalla sin guardarlo.
 
 * `echo "mensaje" >> ubicacion_archivo`: el operador `>>` guarda el mensaje al final del archivo indicado.
+
+## 15. `grep` y `find`
+
+* `grep`: busca un texto dentro de un archivo y muestra las líneas que lo contienen.
+  
+  * `grep flags "lo que buscás" dirección_archivo`.
+
+### Flags dentro de `grep`:
+
+* `-i`: ignora las mayúsculas y minúsculas.
+
+* `-n`: muestra el número de cada línea.
+
+* `-v`: muestra todas las líneas que no contienen lo buscado en el texto.
+
+* `-c`: solo dice cuántas líneas coinciden con lo esperado.
+
+
+* `find`: busca archivos y carpetas, siendo capaz de entrar en todas las subcarpetas hasta encontrar lo esperado.
+  
+  * `find ubicación_comienzo flags texto`.
+
+**Dentro del texto se puede utilizar un comodín que es el `*`.**
+
+* `*texto`: sirve para indicarle al comando que solamente busque los elementos que terminen con nuestro texto.
+
+* `texto*`: sirve para indicarle al comando que solamente busque los elementos que inicien con nuestro texto.
+
+* `*texto*`: sirve para indicarle al comando que solamente busque los elementos que contengan nuestro texto.
+
+### Flags dentro de `find`:
+
+* `-name`: busca por nombre exacto.
+
+* `-iname`: busca por nombre exacto, ignorando mayúsculas y minúsculas.
+
+* `-type f`: especifica el tipo a buscar, siendo solo archivos.
+
+* `-type d`: especifica el tipo a buscar, siendo solo directorios.
+
+**Nota importante:** luego de poner la flag del tipo a buscar, se le debe acompañar por la flag `-name`/`-iname`.
+
+## 16. `wc`, `sort`, `uniq` y tuberías
+
+* `wc`: cuenta.
+
+### Flags del comando `wc`:
+
+* `-l`: cuenta todas las líneas que contiene el archivo.
+
+* `-w`: cuenta todas las palabras que contiene el archivo.
+
+* `sort`: ordena todas las líneas de texto que contiene un archivo y las imprime, sin modificar el archivo.
+
+### Flags del comando `sort`:
+
+* `-r`: muestra todas las líneas de texto en reversa.
+
+* `-u`: muestra todas las líneas de texto sin que se repitan.
+
+* `-n`: muestra todas las líneas de texto ordenadas por número.
+
+
+* `uniq`: necesita que el archivo esté ordenado, luego quita líneas de texto repetidas y las imprime.
+  
+  * `-c`: muestra cuántas veces se repite cada línea.
+
+* aprendí qué `>`: borra el contenido que se tenía y deja solo el resultado nuevo. Mientras que `>>`: Agrega el resultado nuevo con lo que ya se tenía.
+
+* `tuberías`: pasa el resultado de un comando como entrada del siguiente; por medio del símbolo: `|
+  
+  * `comando1 | comando2`.
