@@ -256,7 +256,9 @@ A los registros del sistema se les conoce como **logs**.
 
 * `-c`: solo dice cuántas líneas coinciden con lo esperado.
 
-###
+---
+
+### `find`
 
 * `find`: busca archivos y carpetas, siendo capaz de entrar en todas las subcarpetas hasta encontrar lo esperado.
   
@@ -280,6 +282,8 @@ A los registros del sistema se les conoce como **logs**.
 
 * `-type d`: especifica el tipo a buscar, siendo solo directorios.
 
+---
+
 **Nota importante:** luego de poner la flag del tipo a buscar, se le debe acompañar por la flag `-name`/`-iname`.
 
 ## 16. `wc`, `sort`, `uniq` y tuberías
@@ -302,7 +306,9 @@ A los registros del sistema se les conoce como **logs**.
 
 * `-n`: muestra todas las líneas de texto ordenadas por número.
 
-###
+---
+
+### `uniq`
 
 * `uniq`: necesita que el archivo esté ordenado, luego quita líneas de texto repetidas y las imprime.
   
@@ -310,6 +316,10 @@ A los registros del sistema se les conoce como **logs**.
 
 * aprendí qué `>`: borra el contenido que se tenía y deja solo el resultado nuevo. Mientras que `>>`: Agrega el resultado nuevo con lo que ya se tenía.
 
-* `tuberías`: pasa el resultado de un comando como entrada del siguiente; por medio del símbolo: `|
+---
+
+### Tuberías
+
+* `tuberías`: pasa el resultado de un comando como entrada del siguiente; por medio del símbolo: `|`
   
   * `comando1 | comando2`.
