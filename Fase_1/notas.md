@@ -256,6 +256,7 @@ A los registros del sistema se les conoce como **logs**.
 
 * `-c`: solo dice cuántas líneas coinciden con lo esperado.
 
+###
 
 * `find`: busca archivos y carpetas, siendo capaz de entrar en todas las subcarpetas hasta encontrar lo esperado.
   
@@ -301,6 +302,7 @@ A los registros del sistema se les conoce como **logs**.
 
 * `-n`: muestra todas las líneas de texto ordenadas por número.
 
+###
 
 * `uniq`: necesita que el archivo esté ordenado, luego quita líneas de texto repetidas y las imprime.
   
