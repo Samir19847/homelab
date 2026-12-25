@@ -323,3 +323,115 @@ A los registros del sistema se les conoce como **logs**.
 * `tuberías`: pasa el resultado de un comando como entrada del siguiente; por medio del símbolo: `|`
   
   * `comando1 | comando2`.
+
+---
+
+## 17. **Expresiones regulares básicas**
+
+* Es un patrón, donde se describe que forma tiene. Mayormente se usa en el texto/parametros de grep.
+
+### Expresiones:
+
+* `^`: la línea empieza con...
+
+  * `"^ca": casa ó carro`
+
+* `$`: la línea termina con...
+
+  * `"sa$": casa.`
+    
+* `[..]`: uno de lo que esta adentro del corchete.
+
+  * `"c[oa]sa": casa ó cosa`
+
+* `.`: un caracter cualquiera.
+
+  * `"c.sa: casa ó cosa`
+
+* `[0-9]`: un número cualquiera.
+
+* `.*`: cualquier cosa de cualquier longitud.
+
+---
+
+## 18. **`Pacman`**
+
+* Es el instalador de paquetes de linux.
+  
+### CONCEPTOS CLAVE:
+
+* `Paquete`: un programa empaquetado; con sus archivos y datos.
+
+* `Repositorio`: almacén oficial de los paquetes.
+
+  * `core`: lo esencial.
+
+  * `extra`: casi todo lo demás.
+ 
+* `Dependencia`: son paquetes que necesitan otros archivos/paquetes para funcionar.
+
+* `Base de datos`: pacman tiene dos listas disponibles en los repositorios.
+
+  * disponible en los repositorios.
+  * instalado en la mauqina
+
+* `Rolling Release`: actualización continua.
+
+---
+
+### Flags Principales de `pacman`
+
+* `-S`: sincronización con repositorios.
+
+* `-Q`: consulta con lo instalado.
+
+* `-R`: elimina.
+
+* `-U`: actualiza lo instalado.
+
+* `-F`: que paquete trae un archivo.
+
+---
+
+### Buscar y Consultar con pacman
+
+* `pacman -Ss ...`: busca que repositorios hay disponibles sobre...
+* `pacman -Si ...`: nos muestra la información completa de un paquete antes de instalar.
+
+* `pacman -Qs ...`: busca la versión del paquete instalado.
+* `pacman -Qi ...`: nos muestra la información completa de un paquete instalado.
+* `pacman -Ql ...`: nos muestra los archivos/directorios que ha dejado un paquete en nuestro sistema.
+* `pacman -Qe`: nos muestra la lista de paquetes que nosotros como usuarios hemos instalado.
+* `pacman -Qdtq`: nos muestra únicamente los nombres de las dependencias que ya nadie usa; conocidos como huerfanos.
+* `pacman -Qo`: nos muestra los archivos que pertenecen a un paquete.
+
+---
+
+### Quitar con `pacman`:
+
+* `sudo pacman -Rs ...`: elimina el paquete y todas las dependencias que requirió y que tras este no se utilizan.
+* `sudo pacman -Rns ...`: elimina el paquete, todas las dependencias que requirió; que tras este no se utilizan y su configuración en el sistema.
+
+---
+
+### Quitar huérfanos y eliminar cache del sistema:
+
+* **huérfanos:**
+
+  * `sudo pacman -Rns $(pacman -Qdtq)`
+
+* **cache:**
+
+  * necesita de pacman-contrib
+ 
+    * `sudo paccache -r`
+
+---
+
+### Diferencias entre `$(...)` y las `tuberías`:
+
+* `Tuberías -> |`: el resultado de un comando se lo pasa como un texto; como párrafos al siguiente comando.
+
+* `$(...)`: el resultado del comando escrito dentro del paréntesis es pasado de forma literal al comando de afuera; solo como una línea unicamente.
+
+---
