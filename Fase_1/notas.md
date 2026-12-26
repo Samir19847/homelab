@@ -435,3 +435,41 @@ A los registros del sistema se les conoce como **logs**.
 * `$(...)`: el resultado del comando escrito dentro del paréntesis es pasado de forma literal al comando de afuera; solo como una línea unicamente.
 
 ---
+
+## 19. SSH y Práctica con Bandit
+
+* **SSH** sirve para usar la terminal/TTY de otra computadora a través de la red.
+
+* Sintaxis básica: `ssh nombre_usuario@direccion_servidor -p puerto`.
+
+* Aprendí que con `sudo pacman -Syu --needed ...` no se vuelve a instalar lo que ya tenés al día.
+
+* Luego descubrí **Bandit**, un juego de práctica de OverTheWire que cuenta con diversos niveles para poner a prueba tus conocimientos en la TTY. Entrás a un servidor de ellos buscando la contraseña para ingresar al siguiente nivel, y salís con `exit`.
+
+### Trucos nuevos aprendidos (Bandit 1–5)
+
+1. **`./` = "en esta carpeta"**: si un archivo empieza con `-`, el comando lo confunde con una opción.
+   ```bash
+   cat ./-notas
+
+2. Nombres con espacios: van entre comillas.
+
+   `cat ./"mi archivo"`
+
+3. file: dice qué tipo de contenido tiene un archivo. ASCII text significa texto que podés leer.
+
+   `file ./*`
+   
+ * (Aquí * significa "todos los archivos de esta carpeta").
+
+4. find por tamaño y permisos:
+
+* find . -type f -size 50c ! -executable
+
+  `. = carpeta actual`
+
+* `-size numero_bytesc`: c = bytes
+
+* ! -executable = que no se puedan ejecutar.
+
+---
